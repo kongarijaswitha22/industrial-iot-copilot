@@ -1,3 +1,4 @@
+
 # Industrial IoT Copilot
 
 An AI-powered Industrial IoT Monitoring Dashboard built using Flask, Python, SQLite, Chart.js, and Google Gemini AI.
@@ -30,3 +31,21 @@ An AI-powered Industrial IoT Monitoring Dashboard built using Flask, Python, SQL
 pip install -r requirements.txt
 
 python -m src.api.app
+
+# industrial-iot-copilot
+Project Name
+
+Problem Statement
+
+Objectives
+
+Architecture (placeholder)
+
+Technology Stack
+
+Project Roadmap
+
+Folder Structure
+
+Future Features
+
