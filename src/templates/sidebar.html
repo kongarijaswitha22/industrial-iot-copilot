@@ -1,0 +1,190 @@
+<!-- Hamburger Button -->
+<button id="menuBtn" class="menu-btn">
+    ☰
+</button>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+
+    <button id="closeBtn" class="close-btn">
+        ✕
+    </button>
+
+    <h2>IIoT</h2>
+
+    <a href="/">Home</a>
+
+    <a href="/dashboard">Dashboard</a>
+
+    <a href="/copilot">AI Copilot</a>
+ 
+    <a href="/devices">Devices</a>
+</div>
+
+<!-- Dark Overlay -->
+<div id="overlay" class="overlay"></div>
+
+<style>
+
+.menu-btn{
+
+    position:fixed;
+    top:15px;
+    left:15px;
+
+    font-size:24px;
+
+    background:none;
+    border:none;
+    cursor:pointer;
+
+    color:#1f2937;
+
+    z-index:1001;
+
+}
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:-260px;
+
+    width:250px;
+
+    height:100%;
+
+    background:#1f2937;
+
+    color:white;
+
+    transition:.35s;
+
+    z-index:1002;
+
+    padding-top:20px;
+
+}
+
+.sidebar h2{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    margin-top:20px;
+
+    margin-bottom: 40px;
+
+}
+
+.sidebar a{
+
+    display:block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:16px 25px;
+
+    font-size:16px;
+
+    border-radius:8px;
+
+    margin:5px 10px;
+
+    transition:0.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#2563eb;
+
+}
+
+.close-btn{
+
+    position:absolute;
+
+    top:15px;
+
+    right:15px;
+
+    font-size:22px;
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+.overlay{
+
+    position:fixed;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.4);
+
+    display:none;
+
+    z-index:1000;
+
+}
+
+.main-content{
+
+    padding: 40px;
+
+    
+
+}
+
+</style>
+
+<script>
+
+const menuBtn=document.getElementById("menuBtn");
+
+const sidebar=document.getElementById("sidebar");
+
+const closeBtn=document.getElementById("closeBtn");
+
+const overlay=document.getElementById("overlay");
+
+menuBtn.onclick=function(){
+
+    sidebar.style.left="0";
+
+    overlay.style.display="block";
+
+}
+
+closeBtn.onclick=function(){
+
+    sidebar.style.left="-260px";
+
+    overlay.style.display="none";
+
+}
+
+overlay.onclick=function(){
+
+    sidebar.style.left="-260px";
+
+    overlay.style.display="none";
+
+}
+
+</script>

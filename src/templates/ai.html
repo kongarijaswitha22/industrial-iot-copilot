@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Industrial IoT Copilot</title>
+
+<style>
+
+body{
+
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+
+}
+
+nav{
+
+    background:#1f2937;
+    padding:18px;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+.container{
+
+    width:80%;
+    margin:auto;
+    margin-top:40px;
+
+}
+
+textarea{
+
+    width:100%;
+    height:120px;
+    padding:15px;
+    font-size:17px;
+    border-radius:8px;
+
+}
+
+button{
+
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:17px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+#response{
+
+    margin-top:40px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+    white-space:pre-wrap;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+Industrial IoT Copilot
+
+</nav>
+
+<div class="container">
+
+<h2>Ask AI</h2>
+
+<textarea
+id="question"
+placeholder="Example: Which device needs maintenance first?">
+</textarea>
+
+<br>
+
+<button onclick="askAI()">
+
+Analyze
+
+</button>
+<button onclick="window.location='/download-report'" style="
+margin-left:10px;
+background:#16a34a;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+">
+Download Report
+</button>
+
+<div id="chatContainer" style="
+margin-top:30px;
+display:flex;
+flex-direction:column;
+gap:20px;
+"></div>
+
+<h3>AI Response</h3>
+
+<hr>
+
+Ask a question to begin...
+
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+
+async function askAI(){
+
+    let question = document.getElementById("question").value.trim();
+
+    if(question===""){
+        alert("Please enter a question.");
+        return;
+    }
+
+    let chat=document.getElementById("chatContainer");
+
+    // User message
+    chat.innerHTML += `
+    <div style="
+        align-self:flex-end;
+        background:#2563eb;
+        color:white;
+        padding:15px;
+        border-radius:12px;
+        max-width:70%;">
+        ${question}
+    </div>`;
+
+    // AI loading message
+    chat.innerHTML += `
+    <div id="loading" style="
+        align-self:flex-start;
+        background:white;
+        padding:15px;
+        border-radius:12px;
+        box-shadow:0 0 10px rgba(0,0,0,.15);
+        max-width:70%;">
+        Analyzing telemetry...
+    </div>`;
+
+    document.getElementById("question").value="";
+
+    let response = await fetch("/ask-ai",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            question:question
+        })
+    });
+
+    let data = await response.json();
+
+    document.getElementById("loading").remove();
+
+    chat.innerHTML += `
+    <div style="
+        align-self:flex-start;
+        background:white;
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 0 10px rgba(0,0,0,.15);
+        max-width:80%;
+        line-height:1.7;">
+${data.answer}
+    </div>`;
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+</script>
+<body>
+
+{% include "sidebar.html" %}
+
+<div class="main-content">
+
+    <h1>Industrial IoT Copilot</h1>
+
+    <!-- AI Copilot content -->
+
+</div>
+
+</body>
+
+</body>
+
+</html>

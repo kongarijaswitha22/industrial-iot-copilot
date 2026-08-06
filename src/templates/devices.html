@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Devices</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f6f9;
+    margin:0;
+}
+
+.container{
+    width:90%;
+    margin:80px auto;
+}
+
+h1{
+    color:#1f2937;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+a.button{
+    background:#2563eb;
+    color:white;
+    padding:8px 15px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+a.button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include "sidebar.html" %}
+
+<div class="container">
+
+<h1>🖥 Device Analytics</h1>
+
+<table>
+
+<tr>
+
+<th>Device ID</th>
+<th>Device Name</th>
+<th>Temperature</th>
+<th>Voltage</th>
+<th>Current</th>
+<th>Battery</th>
+<th>Status</th>
+<th>History</th>
+
+</tr>
+
+{% for device in devices %}
+
+<tr>
+
+<td>{{ device[1] }}</td>
+
+<td>{{ device[2] }}</td>
+
+<td>{{ device[3] }} °C</td>
+
+<td>{{ device[4] }} V</td>
+
+<td>{{ device[5] }} A</td>
+
+<td>{{ device[6] }} %</td>
+
+<td>{{ device[7] }}</td>
+
+<td>
+
+<a class="button" href="/device/{{ device[1] }}">
+View History
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

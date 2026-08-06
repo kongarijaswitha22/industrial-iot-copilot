@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Industrial IoT Dashboard</title>
+
+<style>
+
+body{
+
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    padding:30px;
+    margin:0;
+
+}
+nav{
+
+    background:#1f2937;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:15px 30px;
+
+    border-radius:10px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+}
+
+.logo{
+
+    font-size:24px;
+    font-weight:bold;
+
+}
+
+.menu{
+
+    display:flex;
+    gap:25px;
+
+    font-size:18px;
+
+}
+
+.menu span{
+
+    cursor:pointer;
+    transition:0.3s;
+
+}
+
+.menu span:hover{
+
+    color:#4ade80;
+
+}
+
+h1{
+    font-size: 30px;
+    text-align:center;
+    margin-top: 30px;
+
+}
+
+#summary{
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+
+}
+
+.summary-card{
+
+    width:220px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    transition:0.3s;
+    border-top:5px solid #0f172a;
+
+}
+
+.summary-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.summary-card h3{
+
+    color:#6b7280;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:15px;
+
+}
+
+.summary-card h2{
+
+    font-size:40px;
+    font-weight:bold;
+    color:#111827;
+
+}
+.total-card{
+
+    border-top-color:#2563eb;
+
+}
+
+.healthy-card{
+
+    border-top-color:#16a34a;
+
+}
+
+.warning-card{
+
+    border-top-color:#f59e0b;
+
+}
+
+.critical-card{
+
+    border-top-color:#dc2626;
+
+}
+.status-badge{
+
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    margin-top:8px;
+
+}
+
+.status-healthy{
+
+    background:#16a34a;
+
+}
+
+.status-warning{
+
+    background:#f59e0b;
+
+}
+
+.status-critical{
+
+    background:#dc2626;
+
+}
+.section-title{
+
+    margin-top:45px;
+
+    margin-bottom:15px;
+
+    color:#1f2937;
+
+    font-size:24px;
+
+    font-weight:600;
+
+}
+
+#devices{
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+}
+
+.card{
+
+    width:320px;
+    background:#ffffff;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    transition:all 0.3s ease;
+    cursor:pointer;
+    border-left:6px solid #2563eb;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.18);
+
+}
+
+.Healthy{
+
+    border-left-color:#16a34a;
+
+}
+
+.Warning{
+
+    border-left-color:#f59e0b;
+
+}
+
+.Critical{
+
+    border-left-color:#dc2626;
+
+}
+
+.alert{
+
+    color:red;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:0;
+
+}
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    height:350px !important;
+
+    background:#ffffff;
+
+    padding:20px;
+
+    margin-top:30px;
+
+    border-radius:12px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:40px;
+    background:white;
+
+}
+
+th{
+
+    background:#333;
+    color:white;
+
+}
+
+th,td{
+
+    padding:10px;
+    border:1px solid #ccc;
+    text-align:center;
+
+}
+.notification-container{
+
+    position:relative;
+
+}
+
+.notification-bell{
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.notification-count{
+
+    position:absolute;
+
+    top:-8px;
+
+    right:-12px;
+
+    background:red;
+
+    color:white;
+
+    border-radius:50%;
+
+    padding:2px 7px;
+
+    font-size:12px;
+
+    display:none;
+
+}
+
+.notification-dropdown{
+
+    position:absolute;
+
+    right:0;
+
+    top:40px;
+
+    width:320px;
+
+    background:white;
+
+    color:black;
+
+    border-radius:10px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+    display:none;
+
+    z-index:999;
+
+}
+
+.notification-dropdown h3{
+
+    margin:15px;
+
+}
+
+.notification-item{
+
+    padding:15px;
+
+    border-top:1px solid #ddd;
+
+    cursor:pointer;
+
+}
+
+.notification-item:hover{
+
+    background:#f5f5f5;
+
+}
+
+.notification-item strong{
+
+    color:#dc2626;
+
+}
+
+</style>
+
+</head>
+
+<body>
+<nav>
+
+    <div class="logo">
+
+        🏭 Industrial IoT Copilot
+
+    </div>
+
+    <div class="menu">
+
+    <div class="notification-container">
+
+        <span id="notificationBell" class="notification-bell">
+            🔔
+            <span id="notificationCount" class="notification-count">0</span>
+        </span>
+
+        <div id="notificationDropdown" class="notification-dropdown">
+
+            <h3>Notifications</h3>
+
+            <div id="notificationList">
+                No critical alerts.
+            </div>
+
+        </div>
+
+    </div>
+
+    <span>👤 Admin</span>
+
+</div>
+
+</nav>    
+
+
+<h1>Industrial IoT Dashboard</h1>
+<div style="text-align:center; margin:20px;">
+
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="🔍 Search Device..."
+        onkeyup="searchDevices()"
+        style="
+            width:300px;
+            padding:12px;
+            font-size:16px;
+            border-radius:8px;
+            border:1px solid gray;
+        ">
+
+</div>
+<div style="text-align:center; margin-bottom:20px;">
+
+    <button onclick="filterDevices('All')">All</button>
+
+    <button onclick="filterDevices('Healthy')">Healthy</button>
+
+    <button onclick="filterDevices('Warning')">Warning</button>
+
+    <button onclick="filterDevices('Critical')">Critical</button>
+
+</div>
+<div id="summary">
+
+    <div class="summary-card">
+        <h3>Total Devices</h3>
+        <h2 id="totalDevices">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <h3>Healthy Devices</h3>
+        <h2 id="healthyCount">0</h2>
+    </div>
+
+    <div class="summary-card warning-card">
+        <h3>Warning Devices</h3>
+        <h2 id="warningCount">0</h2>
+    </div>
+
+    <div class="summary-card critical-card">
+        <h3>Critical Devices</h3>
+        <h2 id="criticalCount">0</h2>
+    </div>
+
+</div>
+
+<div id="devices"></div>
+
+<h2 class="section-title">Temperature Trend</h2>
+<canvas id="tempChart"></canvas>
+
+<h2>Voltage</h2>
+<canvas id="voltageChart"></canvas>
+
+<h2>Current</h2>
+<canvas id="currentChart"></canvas>
+
+<h2>Battery</h2>
+<canvas id="batteryChart"></canvas>
+
+<h2>Live Telemetry</h2>
+
+<table id="telemetryTable">
+
+    <thead>
+
+        <tr>
+
+            <th>Time</th>
+            <th>Device</th>
+            <th>Temperature</th>
+            <th>Voltage</th>
+            <th>Current</th>
+            <th>Battery</th>
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    </tbody>
+
+</table>
+<h2>Alarm History</h2>
+
+<table id="alarmTable">
+
+    <thead>
+
+        <tr>
+
+            <th>Time</th>
+            <th>Device</th>
+            <th>Alert</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    </tbody>
+
+</table>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+let tempChart;
+let voltageChart;
+let currentChart;
+let batteryChart;
+
+function createChart(canvasId, label, values) {
+
+    const ctx = document.getElementById(canvasId).getContext("2d");
+
+    return new Chart(ctx, {
+
+        type: "line",
+
+        data: {
+
+            labels: ["M001", "M002", "M003"],
+
+            datasets: [{
+
+                label: label,
+
+                data: values,
+
+                borderColor: "#2563eb",
+
+                backgroundColor: "rgba(37,99,235,0.15)",
+
+                borderWidth: 3,
+
+                tension: 0.4,
+
+                fill: true,
+
+                pointBackgroundColor: "#2563eb",
+
+                pointRadius: 5,
+
+                pointHoverRadius: 7
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+
+                    display: true,
+
+                    position: "top"
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    grid: {
+
+                        color: "#e5e7eb"
+
+                    }
+
+                },
+
+                x: {
+
+                    grid: {
+
+                        color: "#f3f4f6"
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+function loadDevices() {
+
+    fetch("/api/devices")
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        // ---------------- DEVICE CARDS ----------------
+
+        let output = "";
+
+        data.forEach(device => {
+
+            output += `
+
+            <div
+                class="card ${device.status}"
+                id="${device.device_id}"
+                data-name="${device.device_name}"
+                data-status="${device.status}"
+                onclick="window.location='/device/${device.device_id}'"
+                style="cursor:pointer;">
+
+                <h2>${device.device_name}</h2>
+
+                <p><b>Device ID:</b> ${device.device_id}</p>
+
+                <p><b>Temperature:</b> ${device.temperature} °C</p>
+
+                <p><b>Voltage:</b> ${device.voltage} V</p>
+
+                <p><b>Current:</b> ${device.current} A</p>
+
+                <p><b>Battery:</b> ${device.battery} %</p>
+
+                <p><b>Status</b></p>
+
+                <span class="status-badge
+                ${device.status === "Healthy"
+                ? "status-healthy"
+                : device.status === "Warning"
+                ? "status-warning"
+                : "status-critical"}">
+
+                ${device.status}
+
+                </span>  
+
+                <div style="margin-top:15px;">
+
+    <h4 style="margin-bottom:8px;color:#374151;">
+
+        AI Prediction
+
+    </h4>
+
+    <div style="
+        background:#f8fafc;
+        padding:12px;
+        border-radius:8px;
+        border-left:4px solid #2563eb;
+        color:#1f2937;
+        font-size:14px;">
+
+        ${device.prediction}
+
+    </div>
+
+</div>
+
+                ${
+
+                    device.status === "Critical"
+
+                    ?
+
+                    `<div class="alert">⚠ ALERT!</div>`
+
+                    :
+
+                    ""
+
+                }
+
+            </div>
+
+            `;
+
+        });
+
+        document.getElementById("devices").innerHTML = output;
+
+        // ---------------- KPI ----------------
+
+        document.getElementById("totalDevices").innerHTML = data.length;
+
+        let healthy = 0;
+        let warning = 0;
+        let critical = 0;
+
+        data.forEach(device => {
+
+            if(device.status==="Healthy"){
+
+                healthy++;
+
+            }
+
+            else if(device.status==="Warning"){
+
+                warning++;
+
+            }
+
+            else{
+
+                critical++;
+
+            }
+
+        });
+
+        document.getElementById("healthyCount").innerHTML = healthy;
+        document.getElementById("warningCount").innerHTML = warning;
+        document.getElementById("criticalCount").innerHTML = critical;
+
+        // ---------------- TELEMETRY TABLE ----------------
+
+        let table = "";
+
+        data.forEach(device => {
+
+            table += `
+
+            <tr>
+
+                <td>${device.time}</td>
+
+                <td>${device.device_id}</td>
+
+                <td>${device.temperature}</td>
+
+                <td>${device.voltage}</td>
+
+                <td>${device.current}</td>
+
+                <td>${device.battery}</td>
+
+                <td>${device.status}</td>
+
+            </tr>
+
+            `;
+
+        });
+
+        document.querySelector("#telemetryTable tbody").innerHTML = table;
+
+        // ---------------- ALARM TABLE ----------------
+
+        let alarms = "";
+
+        data.forEach(device => {
+
+            if(device.status==="Critical"){
+
+                alarms += `
+
+                <tr>
+
+                    <td>${device.time}</td>
+
+                    <td>${device.device_name}</td>
+
+                    <td>🔥 High Temperature Detected</td>
+
+                </tr>
+
+                `;
+
+            }
+
+        });
+
+        document.querySelector("#alarmTable tbody").innerHTML = alarms;
+                // ---------------- Charts ----------------
+
+        if (!tempChart) {
+
+            tempChart = createChart(
+                "tempChart",
+                "Temperature (°C)",
+                data.map(d => d.temperature)
+            );
+
+            voltageChart = createChart(
+                "voltageChart",
+                "Voltage (V)",
+                data.map(d => d.voltage)
+            );
+
+            currentChart = createChart(
+                "currentChart",
+                "Current (A)",
+                data.map(d => d.current)
+            );
+
+            batteryChart = createChart(
+                "batteryChart",
+                "Battery (%)",
+                data.map(d => d.battery)
+            );
+
+        }
+        else {
+
+            tempChart.data.datasets[0].data =
+                data.map(d => d.temperature);
+            tempChart.update();
+
+            voltageChart.data.datasets[0].data =
+                data.map(d => d.voltage);
+            voltageChart.update();
+
+            currentChart.data.datasets[0].data =
+                data.map(d => d.current);
+            currentChart.update();
+
+            batteryChart.data.datasets[0].data =
+                data.map(d => d.battery);
+            batteryChart.update();
+
+        }
+
+        // Keep search applied after every refresh
+        searchDevices();
+
+    })
+
+    .catch(error => {
+
+        console.error(error);
+
+    });
+
+}
+
+
+// ---------------- Search ----------------
+
+function searchDevices() {
+
+    let input = document
+        .getElementById("searchBox")
+        .value
+        .toLowerCase();
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        let id = card.id.toLowerCase();
+        let name = card.dataset.name.toLowerCase();
+
+        if (
+            id.includes(input) ||
+            name.includes(input)
+        ) {
+
+            card.style.display = "block";
+
+        }
+        else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+// ---------------- Filter ----------------
+
+function filterDevices(status){
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        if(status === "All"){
+
+            card.style.display = "block";
+
+        }
+
+        else if(card.dataset.status === status){
+
+            card.style.display = "block";
+
+        }
+
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+// ---------------- Start Dashboard ----------------
+
+window.onload = function () {
+
+    loadDevices();
+
+    loadNotifications();
+
+    // Refresh dashboard every 2 seconds
+    setInterval(loadDevices, 2000);
+
+    // Refresh notifications every 5 seconds
+    setInterval(loadNotifications, 5000);
+
+};
+
+// ---------------- Notification Bell ----------------
+
+const bell = document.getElementById("notificationBell");
+const dropdown = document.getElementById("notificationDropdown");
+
+bell.addEventListener("click", function () {
+
+    if (dropdown.style.display === "block") {
+
+        dropdown.style.display = "none";
+
+    } else {
+
+        dropdown.style.display = "block";
+
+    }
+
+});
+
+// ---------------- Load Notifications ----------------
+
+function loadNotifications() {
+
+    fetch("/api/notifications")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            const count = document.getElementById("notificationCount");
+            const list = document.getElementById("notificationList");
+
+            if (data.length === 0) {
+
+                count.style.display = "none";
+                list.innerHTML = "<p style='padding:15px;'>No critical alerts.</p>";
+
+                return;
+            }
+
+            count.style.display = "inline-block";
+            count.innerText = data.length;
+
+            let html = "";
+
+            data.forEach(device => {
+
+                html += `
+                <div class="notification-item"
+                     onclick="window.location='/device/${device.device_id}'">
+
+                    <strong>🔴 ${device.device_name}</strong><br>
+
+                    ${device.prediction}<br>
+
+                    🌡 ${device.temperature} °C |
+                    ⚡ ${device.current} A
+
+                </div>
+                `;
+
+            });
+
+            list.innerHTML = html;
+
+        })
+
+        .catch(error => {
+
+            console.error("Notification Error:", error);
+
+        });
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

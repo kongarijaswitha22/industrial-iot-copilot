@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Device Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+
+    font-family:Arial;
+    background:#f5f7fa;
+    padding:30px;
+
+}
+
+.container{
+
+    max-width:1200px;
+    margin:auto;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+
+    margin-bottom:25px;
+
+}
+
+canvas{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    margin-top:20px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#1f2937;
+
+    color:white;
+
+}
+
+th,td{
+
+    padding:10px;
+
+    border:1px solid #ddd;
+
+    text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div style="margin-bottom:20px;">
+
+    <a href="/dashboard"
+       style="
+       text-decoration:none;
+       color:white;
+       background:#2563eb;
+       padding:10px 18px;
+       border-radius:8px;
+       font-weight:bold;">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>    
+
+<div class="container">
+
+<div class="card">
+
+    <h1 id="deviceName"></h1>
+
+    <hr>
+
+    <p><strong>Device ID</strong> :
+        <span id="deviceId"></span>
+    </p>
+
+    <p><strong>Status</strong> :
+        <span id="deviceStatus"></span>
+    </p>
+
+    <p><strong>AI Prediction</strong> :
+        <span id="prediction"></span>
+    </p>
+
+    <p><strong>Last Updated</strong> :
+        <span id="lastTime"></span>
+    </p>
+
+</div>
+
+<h2>Temperature Trend</h2>
+
+<canvas id="tempChart"></canvas>
+
+<h2>Recent Telemetry</h2>
+
+<table id="historyTable">
+
+<thead>
+
+<tr>
+
+<th>Time</th>
+
+<th>Temperature</th>
+
+<th>Voltage</th>
+
+<th>Current</th>
+
+<th>Battery</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+const deviceId = window.location.pathname.split("/").pop();
+
+let tempChart;
+
+fetch(`/device-data/${deviceId}`)
+
+.then(response => response.json())
+
+.then(data => {
+
+    if(data.length === 0){
+
+        return;
+
+    }
+
+    // Latest device information
+    document.getElementById("deviceName").innerHTML =
+    data[0].device_name;
+
+document.getElementById("deviceId").innerHTML =
+    data[0].device_id;
+
+document.getElementById("deviceStatus").innerHTML =
+    data[0].status;
+
+document.getElementById("prediction").innerHTML =
+    data[0].prediction;
+
+document.getElementById("lastTime").innerHTML =
+    data[0].time;
+    // History Table
+    let table = "";
+
+    data.forEach(row => {
+
+        table += `
+
+        <tr>
+
+            <td>${row.time}</td>
+
+            <td>${row.temperature}</td>
+
+            <td>${row.voltage}</td>
+
+            <td>${row.current}</td>
+
+            <td>${row.battery}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.querySelector("#historyTable tbody").innerHTML = table;
+
+    // Temperature Chart
+    const ctx = document.getElementById("tempChart").getContext("2d");
+
+    tempChart = new Chart(ctx,{
+
+        type:"line",
+
+        data:{
+
+            labels:data.map(row=>row.time).reverse(),
+
+            datasets:[{
+
+                label:"Temperature (°C)",
+
+                data:data.map(row=>row.temperature).reverse(),
+
+                borderColor:"#2563eb",
+
+                backgroundColor:"rgba(37,99,235,0.15)",
+
+                borderWidth:3,
+
+                fill:true,
+
+                tension:0.4
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
